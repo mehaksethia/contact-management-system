@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Enquiries</title>
+</head>
+<body>
+
+<h2>All Enquiries</h2>
+
+<table border="1" id="enquiryTable">
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Subject</th>
+<th>Message</th>
+</tr>
+</table>
+
+<script>
+fetch("/api/enquiries")
+.then(res => res.json())
+.then(data => {
+    const table = document.getElementById("enquiryTable");
+
+    data.forEach(enquiry => {
+        const row = table.insertRow();
+
+        row.insertCell(0).innerText = enquiry.name;
+        row.insertCell(1).innerText = enquiry.email;
+        row.insertCell(2).innerText = enquiry.subject;
+        row.insertCell(3).innerText = enquiry.message;
+    });
+});
+</script>
+
+</body>
+</html>
